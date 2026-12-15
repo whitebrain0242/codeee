@@ -1,4 +1,23 @@
+# ChatRoom — C++ 高并发即时通讯服务器
 
+> 自研 epoll Reactor 网络框架 · MySQL/Redis/SQLite 三存储 · TLS 端到端加密 · Protobuf 序列化
+
+## 核心特性
+业务：账号 / 好友与拉黑 / 群组与入群审批 / 私聊·群聊·公共聊天 / 离线投递 / 文件断点续传
+技术：自研 Reactor 多线程网络栈 / TLS / 连接池 / Protobuf / 后台投递线程池
+
+## 系统架构
+（mermaid 图：Client --TLS--> TcpServer(Reactor线程池) --> ChatServer
+                              --> MySQL / Redis / SQLite / FileTransferService）
+
+## 技术亮点
+1. 权限版本号原子缓存 —— 关系变更递增 generation，热消息路径只比较原子版本，消除重复 SQL
+2. 投递状态异步落库 —— 网络线程只写 socket，"已投递"UPDATE 下沉后台队列
+3. 跨实例唯一登录 —— 本地占位 + Redis SET NX EX 双重锁 + TTL 后台续期
+4. 私聊事务原子性 —— 关系校验与消息写入同临界区，杜绝孤儿消息记录
+5. 文件断点续传 —— .part 临时文件 + resume 状态落盘 + SHA256 校验 + 线程池下发
+
+## 快速开始 / 测试（18 个 CTest）/ 目录结构
 
 
 
